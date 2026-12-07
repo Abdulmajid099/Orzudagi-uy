@@ -1,7 +1,8 @@
 // @yordamchialikbot — бепул автожавоб боти (Cloudflare Workers + Workers AI)
 // Бот токени бу ерда йўқ: жавоб Telegram webhook жавоби орқали қайтади.
 
-// WEBHOOK_KEY — Cloudflare махфий ўзгарувчиси (Settings → Variables and Secrets), кодда эмас
+// Webhook калити кодда эмас: фақат унинг SHA-256 изи (ёки Cloudflare секрети WEBHOOK_KEY)
+const WEBHOOK_HASH = "507e23754353850fdeec9ce396938109ad6c1474257fe84b679c32e83f450183";
 const BOT_USERNAME = "yordamchialikbot";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const PRICES_URL = "https://raw.githubusercontent.com/abdulmajid099/orzudagi-uy/claude/project-thread-uft7es/bot/narxlar.txt";
@@ -49,7 +50,7 @@ const SYSTEM = `Сен Абдулмажид аканинг ёрдамчи Telegr
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") return new Response("Bot ishlayapti ✅");
-    if (!env.WEBHOOK_KEY || request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_KEY) {
+    if (!(await keyOk(env, request.headers.get("X-Telegram-Bot-Api-Secret-Token") || ""))) {
       return new Response("forbidden", { status: 403 });
     }
 
@@ -83,6 +84,12 @@ export default {
     });
   },
 };
+
+async function keyOk(env, k) {
+  if (env.WEBHOOK_KEY && k === env.WEBHOOK_KEY) return true;
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(k));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("") === WEBHOOK_HASH;
+}
 
 async function holat() {
   try {
