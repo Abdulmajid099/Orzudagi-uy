@@ -6,7 +6,7 @@
 const INVITE = "0029Vb6MO956rsQytbEquS33";      // whatsapp.com/channel/<INVITE>
 // Ҳар бир тред ўз branch'ида wa/queue.json ёзади; ҳаммаси ўқилади.
 const BRANCHES = ["main", "claude/project-thread-hu5u0f", "claude/project-thread-85yp7a", "claude/project-thread-m5a8ek",
-  "claude/project-thread-oq6ou7", "claude/project-thread-uft7es"];
+  "claude/project-thread-oq6ou7", "claude/project-thread-uft7es", "claude/project-thread-j86ela"];
 const RAW = "https://raw.githubusercontent.com/abdulmajid099/orzudagi-uy/";
 const API = "https://gate.whapi.cloud";
 let channelId = null;
@@ -50,7 +50,14 @@ async function post(env, item) {
 
 async function queue() {
   const all = [];
-  await Promise.all(BRANCHES.map(async b => {
+  // Янги тредлар branch'лари ҳам автомат топилади (GitHub API, 1 соат кеш)
+  const list = new Set(BRANCHES);
+  try {
+    const r = await fetch("https://api.github.com/repos/abdulmajid099/orzudagi-uy/branches?per_page=100",
+      { headers: { "user-agent": "wapost" }, cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (r.ok) for (const b of await r.json()) list.add(b.name);
+  } catch (e) {}
+  await Promise.all([...list].map(async b => {
     try {
       const r = await fetch(RAW + b + "/wa/queue.json?t=" + Date.now(), { cf: { cacheTtl: 0 } });
       if (r.ok) { const j = await r.json(); if (Array.isArray(j)) all.push(...j); }
