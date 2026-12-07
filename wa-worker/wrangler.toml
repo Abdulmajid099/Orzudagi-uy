@@ -1,0 +1,10 @@
+name = "wapost"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Ҳар 5 дақиқада навбатни текширади
+[triggers]
+crons = ["*/5 * * * *"]
+
+# WHAPI_TOKEN — Cloudflare'да Secret сифатида сақланади (бу ерда эмас)
