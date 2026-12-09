@@ -1,0 +1,63 @@
+// Buffer orqali TikTok'ga avtomatik post. Navbat: tiktok/queue.json, bajarilganlar: tiktok/done.json
+import fs from 'node:fs';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function gql(query, variables = {}) {
+  const r = await fetch('https://api.buffer.com', { method: 'POST', headers: H, body: JSON.stringify({ query, variables }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.errors) throw new Error(`GraphQL ${r.status}: ${JSON.stringify(j.errors || j)}`);
+  return j.data;
+}
+
+const queue = JSON.parse(fs.readFileSync('tiktok/queue.json', 'utf8'));
+const doneFile = 'tiktok/done.json';
+const done = fs.existsSync(doneFile) ? JSON.parse(fs.readFileSync(doneFile, 'utf8')) : {};
+const todo = queue.filter(q => !done[q.key]);
+if (!todo.length) { console.log('Navbat bo‘sh'); process.exit(0); }
+const KEY = process.env.BUFFER_API_KEY;
+if (!KEY) { console.error('BUFFER_API_KEY secret yo‘q'); process.exit(1); }
+const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY}` };
+
+const org = (await gql('query { account { organizations { id } } }')).account.organizations[0].id;
+const chans = (await gql('query($i: ChannelsInput!) { channels(input: $i) { id name service } }', { i: { organizationId: org } })).channels;
+console.log('Kanallar:', chans.map(c => `${c.service}:${c.name}`).join(', '));
+const tt = chans.find(c => String(c.service).toLowerCase() === 'tiktok');
+if (!tt) throw new Error('Buffer’da TikTok kanali ulanmagan');
+
+let failed = 0;
+for (const q of todo) {
+  try {
+    console.log(`== ${q.key}`);
+    const up = await fetch('https://uploads.buffer.com/uploads/url', {
+      method: 'POST', headers: { ...H, Prefer: 'wait=30' },
+      body: JSON.stringify({ url: q.video, metadata: { name: q.video.split('/').pop(), organizationId: org } }),
+    });
+    const uj = await up.json().catch(() => ({}));
+    console.log('upload', up.status, JSON.stringify(uj).slice(0, 300));
+    if (!up.ok) throw new Error('upload failed');
+    const assetId = uj.id || uj.asset?.id || uj.data?.id;
+    let status = uj.status || uj.asset?.status;
+    for (let i = 0; i < 40 && status && String(status).toLowerCase() !== 'ready'; i++) {
+      await sleep(10000);
+      const a = await gql(`query($i: AssetsInput!) { assets(input: $i) { edges { node { id ... on VideoAsset { status } } } } }`, { i: { ids: [assetId], organizationId: org } });
+      status = a.assets.edges[0]?.node?.status;
+      console.log('asset status', status);
+    }
+    const due = q.due ? new Date(q.due) : null;
+    const future = due && due.getTime() > Date.now() + 120000;
+    const input = {
+      channelId: tt.id, text: q.caption, schedulingType: 'automatic',
+      mode: future ? 'customScheduled' : 'shareNow',
+      assets: [{ video: { id: assetId } }],
+    };
+    if (future) input.dueAt = due.toISOString();
+    const res = await gql(`mutation($i: CreatePostInput!) { createPost(input: $i) {
+      ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`, { i: input });
+    const p = res.createPost;
+    if (!p.post) throw new Error('createPost: ' + p.message);
+    console.log('OK post', p.post.id, p.post.dueAt);
+    done[q.key] = { post: p.post.id, dueAt: p.post.dueAt, at: new Date().toISOString() };
+  } catch (e) { failed++; console.error('XATO', q.key, e.message); }
+}
+fs.writeFileSync(doneFile, JSON.stringify(done, null, 2) + '\n');
+if (failed) process.exit(2);
