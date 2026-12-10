@@ -1,7 +1,7 @@
 name: TikTok (Buffer)
 on:
   push:
-    paths: ['tiktok/queue.json', 'tiktok/post.mjs', '.github/workflows/tiktok.yml']
+    paths: ['tiktok/queue.json', 'tiktok/post.mjs', 'tiktok/status.mjs', 'tiktok/check', '.github/workflows/tiktok.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,9 +17,14 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: node tiktok/post.mjs
+      - name: Holat
+        if: always()
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: node tiktok/status.mjs || true
       - name: done.json ni saqlash
         if: always()
         run: |
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
-          git add tiktok/done.json 2>/dev/null || true
+          git add tiktok/done.json tiktok/status.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "tiktok: done.json [skip ci]" && git push)
