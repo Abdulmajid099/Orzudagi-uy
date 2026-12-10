@@ -56,8 +56,232 @@
       "via",
       "createdAt",
       "updatedAt"
-    ]
+    ],
+    "PostInputMetaData": {
+      "inputFields": [
+        {
+          "name": "bluesky",
+          "type": {
+            "name": "BlueskyPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "facebook",
+          "type": {
+            "name": "FacebookPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "google",
+          "type": {
+            "name": "GoogleBusinessPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "instagram",
+          "type": {
+            "name": "InstagramPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "linkedin",
+          "type": {
+            "name": "LinkedInPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "mastodon",
+          "type": {
+            "name": "MastodonPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "pinterest",
+          "type": {
+            "name": "PinterestPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "substack",
+          "type": {
+            "name": "SubstackPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "threads",
+          "type": {
+            "name": "ThreadsPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "tiktok",
+          "type": {
+            "name": "TikTokPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "twitter",
+          "type": {
+            "name": "TwitterPostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        },
+        {
+          "name": "youtube",
+          "type": {
+            "name": "YoutubePostMetadataInput",
+            "kind": "INPUT_OBJECT",
+            "ofType": null
+          }
+        }
+      ],
+      "enumValues": null
+    },
+    "YoutubePostMetadataInput": {
+      "inputFields": [
+        {
+          "name": "categoryId",
+          "type": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "embeddable",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "isAiGenerated",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "license",
+          "type": {
+            "name": "YoutubeLicense",
+            "kind": "ENUM",
+            "ofType": null
+          }
+        },
+        {
+          "name": "madeForKids",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "notifySubscribers",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "privacy",
+          "type": {
+            "name": "YoutubePrivacy",
+            "kind": "ENUM",
+            "ofType": null
+          }
+        },
+        {
+          "name": "title",
+          "type": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "type",
+          "type": {
+            "name": "PostType",
+            "kind": "ENUM",
+            "ofType": null
+          }
+        }
+      ],
+      "enumValues": null
+    },
+    "TiktokPostMetadataInput": null,
+    "YoutubeMetadataInput": null,
+    "TikTokPostMetadataInput": {
+      "inputFields": [
+        {
+          "name": "isAiGenerated",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "isBrandedContent",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "isBrandOrganic",
+          "type": {
+            "name": "Boolean",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        },
+        {
+          "name": "title",
+          "type": {
+            "name": "String",
+            "kind": "SCALAR",
+            "ofType": null
+          }
+        }
+      ],
+      "enumValues": null
+    }
   },
+  "_channels": [
+    {
+      "id": "6b19eec35ead0a865d77fe23",
+      "name": "pulodchon_asht",
+      "service": "tiktok"
+    }
+  ],
   "serial-ep10": [
     {
       "message": "Post not found for id: 6b19f05fc48a8497396729a6",
@@ -133,5 +357,23 @@
     "externalLink": null,
     "error": null,
     "text": "Деворни таъмирлашда 5 та хато пулингизни ейди 💸 4-сини деярли ҳамма қилади!\n1️⃣ Сувоқ қуримасдан шпаклёвка 2️⃣ Қалин шпаклёвка 3️⃣ Грунтовкасиз бўёқ 4️⃣ Бўёқни ортиқча суюлтириш 5️⃣ Бир қатлам бўёқ\n🔖 Сақлаб қўйинг! Нархлар: t.me/yordamchialikbot · ПУЛОДЧОН, Ашт\nСиз қайси хатони қилгансиз? Изоҳга рақамини ёзинг 👇\n#таъмир #шпаклёвка #бўёқ #Ашт #Тожикистон #қурилиш"
+  },
+  "test01": {
+    "id": "6b19f1f7e63d8e6a1bcefea3",
+    "status": "scheduled",
+    "dueAt": "2026-12-10T07:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "Тўғрими, хатоми? Цемент қопда 1 йил турса ҳам, кучи ўзгармайди 🤔 Жавобни изоҳга ёзинг, кейин охиригача кўринг! ПУЛОДЧОН, Ашт. #цемент #тест #қурилиш #уста #ашт #пулодчон"
+  },
+  "maslahat02": {
+    "id": "6b19f1f8d456f1c6e62f06f7",
+    "status": "scheduled",
+    "dueAt": "2026-12-10T10:02:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "Деворни грунтовкасиз сувоқ қилсангиз, сувоқ кўчиб тушиши мумкин! 🧱 Аввал тозаланг, грунтовка суринг, қуришини кутинг. ПУЛОДЧОН дўконида грунтовка — 20 сомонидан. Сақлаб қўйинг! #грунтовка #сувоқ #қурилиш #уста #ашт #пулодчон"
   }
 }
