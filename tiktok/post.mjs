@@ -25,7 +25,16 @@ const tt = chans.find(c => String(c.service).toLowerCase() === 'tiktok');
 if (!tt) throw new Error('Buffer’da TikTok kanali ulanmagan');
 
 let failed = 0;
-for (const q of todo) {
+// Bekor qilish: {"key":"x","cancel":"<buffer post id>"}
+for (const q of todo.filter(q => q.cancel)) {
+  try {
+    const r = await gql(`mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename ... on DeletePostSuccess { id } ... on MutationError { message } } }`, { i: { id: q.cancel } });
+    console.log('deleted', q.cancel, JSON.stringify(r));
+    if (r.deletePost.__typename !== 'DeletePostSuccess') throw new Error(JSON.stringify(r));
+    done[q.key] = { deleted: q.cancel, at: new Date().toISOString() };
+  } catch (e) { failed++; console.error('XATO cancel', q.key, e.message); }
+}
+for (const q of todo.filter(q => !q.cancel)) {
   try {
     console.log(`== ${q.key}`);
     const up = await fetch('https://uploads.buffer.com/uploads/url', {
