@@ -287,7 +287,7 @@
   ],
   "serial-ep10": [
     {
-      "message": "Post not found for id: 6b19f05fc48a8497396729a6",
+      "message": "Post not found",
       "path": [
         "post"
       ],
@@ -298,7 +298,7 @@
   ],
   "serial-ep11": [
     {
-      "message": "Post not found for id: 6b19f061e0c82bff34fd5a6c",
+      "message": "Post not found",
       "path": [
         "post"
       ],
@@ -309,10 +309,10 @@
   ],
   "serial-ep10-v2": {
     "id": "6b19f0dbe63d8e6a1bceb516",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-10T15:02:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-10T15:12:45.541Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7717693368020536582",
     "error": null,
     "text": "Бой ота чўнтагидан нима олди? 😳 «ОРЗУДАГИ УЙ» 10-қисм\nБир бола биринчи марта ўзини керакли ҳис қилди 🥹\n💡 Совуқда бетонни плёнка ва қалин мато билан ёпинг!\nДавоми керакми? Изоҳга 2 ёзинг 👇\n#ОрзудагиУй #Ашт #қурилиш #мультсериал #Хужанд #Тожикистон #уй"
   },
@@ -372,10 +372,10 @@
   },
   "maslahat02": {
     "id": "6b19f1f8d456f1c6e62f06f7",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-10T10:02:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-10T10:05:38.191Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7717614002213326100",
     "error": null,
     "text": "Деворни грунтовкасиз сувоқ қилсангиз, сувоқ кўчиб тушиши мумкин! 🧱 Аввал тозаланг, грунтовка суринг, қуришини кутинг. ПУЛОДЧОН дўконида грунтовка — 20 сомонидан. Сақлаб қўйинг! #грунтовка #сувоқ #қурилиш #уста #ашт #пулодчон"
   },
