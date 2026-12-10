@@ -1,0 +1,137 @@
+{
+  "_schema": {
+    "query": [
+      "account()",
+      "assets(after:String,first:Int,input:AssetsInput)",
+      "dailyPostingLimits(input:DailyPostingLimitsInput)",
+      "channel(input:ChannelInput)",
+      "channels(input:ChannelsInput)",
+      "aggregatedPostMetrics(input:AggregatedPostMetricsInput)",
+      "snippets(after:String,first:Int,input:SnippetsInput)",
+      "collaborationNotes(after:String,first:Int,input:CollaborationNotesInput)",
+      "post(input:PostInput)",
+      "posts(after:String,first:Int,input:PostsInput)",
+      "contentItem(input:ContentItemInput)",
+      "contentItems(after:String,first:Int,input:ContentItemsInput)",
+      "tag(input:TagByIdInput)",
+      "tagsV2(after:String,first:Int,input:TagsInput)",
+      "selectableTeamMembers(after:String,first:Int,input:SelectableTeamMembersInput)",
+      "instagramAudio(input:InstagramAudioInput)",
+      "instagramAudioPreview(input:InstagramAudioPreviewInput)",
+      "searchInstagramAudio(input:SearchInstagramAudioInput)",
+      "trendingInstagramAudio(input:TrendingInstagramAudioInput)",
+      "instagramAudioCatalog(input:InstagramAudioCatalogInput)",
+      "searchInstagramAudioCatalog(input:SearchInstagramAudioCatalogInput)",
+      "configuration(input:ConfigurationInput)",
+      "postTemplate(input:PostTemplateInput)",
+      "postTemplates(after:String,first:Int,input:PostTemplatesInput)",
+      "ideaGroups(input:IdeaGroupsInput)",
+      "ideas(after:String,first:Int,input:IdeasInput)"
+    ],
+    "post": [
+      "id",
+      "allowedActions",
+      "assets",
+      "author",
+      "channel",
+      "channelId",
+      "channelService",
+      "contentItemId",
+      "dueAt",
+      "error",
+      "externalLink",
+      "ideaId",
+      "isCustomScheduled",
+      "metadata",
+      "metrics",
+      "metricsUpdatedAt",
+      "notificationStatus",
+      "schedulingType",
+      "sentAt",
+      "sharedNow",
+      "shareMode",
+      "status",
+      "tags",
+      "text",
+      "via",
+      "createdAt",
+      "updatedAt"
+    ]
+  },
+  "serial-ep10": [
+    {
+      "message": "Post not found for id: 6b19f05fc48a8497396729a6",
+      "path": [
+        "post"
+      ],
+      "extensions": {
+        "code": "NOT_FOUND"
+      }
+    }
+  ],
+  "serial-ep11": [
+    {
+      "message": "Post not found for id: 6b19f061e0c82bff34fd5a6c",
+      "path": [
+        "post"
+      ],
+      "extensions": {
+        "code": "NOT_FOUND"
+      }
+    }
+  ],
+  "serial-ep10-v2": {
+    "id": "6b19f0dbe63d8e6a1bceb516",
+    "status": "scheduled",
+    "dueAt": "2026-12-10T15:02:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "Бой ота чўнтагидан нима олди? 😳 «ОРЗУДАГИ УЙ» 10-қисм\nБир бола биринчи марта ўзини керакли ҳис қилди 🥹\n💡 Совуқда бетонни плёнка ва қалин мато билан ёпинг!\nДавоми керакми? Изоҳга 2 ёзинг 👇\n#ОрзудагиУй #Ашт #қурилиш #мультсериал #Хужанд #Тожикистон #уй"
+  },
+  "serial-ep11-v2": {
+    "id": "6b19f0dcc48a849739674596",
+    "status": "scheduled",
+    "dueAt": "2026-12-11T15:02:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "45 йил тутун ичида ош дамлаган аёлга нима совға қилардингиз? 🥺 «ОРЗУДАГИ УЙ» 11-қисм\nБой ота дўпписини ечиб, узр сўради ❤️\n💡 Ошхона: полга хира, деворга ялтироқ плитка!\nДавоми керакми? Изоҳга 2 ёзинг 👇\n#ОрзудагиУй #Ашт #қурилиш #ошхона #мультсериал #Хужанд #Тожикистон #уй"
+  },
+  "gs03": {
+    "id": "6b19f15ad456f1c6e62eda59",
+    "status": "sent",
+    "dueAt": "2026-12-10T00:24:58.805Z",
+    "sentAt": "2026-12-10T00:25:40.910Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7717464760362487092",
+    "error": null,
+    "text": "Цемент кесак бўлиб қолса, ишлатса бўладими? 🤔🪣\n«Ғишт ва Цемент» мультиги, 3-қисм.\n\n✓ Қўлда эзиб кўринг: осон уваланса — ишлатса бўлади\n✗ Тошдек қаттиқ кесак бўлса — пойдевор ва устунга ишлатманг\n⏳ Цементни 2–3 ойда ишлатиб бўлинг\n\nКим келди? Қумжон дўстларни ажратиб юборадими? 😳\nДавоми керакми? Изоҳга 2 ёзинг 👇\n\nҚурилиш материаллари — ПУЛОДЧОН, Ашт.\n#цемент #ғишт #қурилиш #уста #мультик #ашт #pulodchon"
+  },
+  "hisob03": {
+    "id": "6b19f166ffb6fd582ec6fa6a",
+    "status": "scheduled",
+    "dueAt": "2026-12-10T02:30:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "30 м² деворга неча варақ гипсокартон кетади? 🤔 Ортиқча олиб, пулингизни ташламанг!\n\nУста Бобо ҳисоблаб берди:\n✨ 1 варақ = 1,2 × 2,5 м = 3 м²\n✨ 30 : 3 = 10 варақ\n✨ +10% запас (кесиш, хато) → 11 варақ\n\nПУЛОДЧОН дўконида девор гипсокартони — 55 сомони. 11 варақ = 605 сомони. Профил ва шуруп ҳам бор.\n📍 Ашт, Жигда қишлоғи · ☎️ +992 92 010 31 99\n\nДеворингиз неча м²? Изоҳга ёзинг — ҳисоблаб берамиз 👇\n🤍 Сақлаб қўйинг, таъмирда керак бўлади. Уста дўстингизга юборинг ⤵\n\n#гипсокартон #таъмир #қурилиш #ашт #пулодчон #қурилишматериаллари #уйтаъмири #ремонт"
+  },
+  "hisob04": {
+    "id": "6b19f167e63d8e6a1bcee73c",
+    "status": "scheduled",
+    "dueAt": "2026-12-10T05:05:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "30 м² деворни шпаклёвка қилишга неча қоп кетади? 🤔 Кўпчилик ярмида тўхтаб қолади!\n\nУста Бобо ҳисоблаб берди:\n✨ 1 м², 1 мм қатлам ≈ 1 кг гипс шпаклёвка\n✨ 2 марта суртилади → 2 мм → 1 м² га 2 кг\n✨ 30 × 2 = 60 кг → 60 : 20 = 3 қоп\n\nПУЛОДЧОН дўконида гипс шпаклёвка (20 кг) — 35 сомони. 3 қоп = 105 сомони.\n📍 Ашт, Жигда қишлоғи · ☎️ +992 92 010 31 99\n\nДеворингиз неча м²? Изоҳга ёзинг — ҳисоблаб берамиз 👇\n🤍 Сақлаб қўйинг, таъмирда керак бўлади. Уста дўстингизга юборинг ⤵\n\n#шпаклёвка #таъмир #қурилиш #ашт #пулодчон #қурилишматериаллари #уйтаъмири #ремонт"
+  },
+  "karusel-02": {
+    "id": "6b19f16998a36609c6ce6fc2",
+    "status": "scheduled",
+    "dueAt": "2026-12-10T08:00:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "Деворни таъмирлашда 5 та хато пулингизни ейди 💸 4-сини деярли ҳамма қилади!\n1️⃣ Сувоқ қуримасдан шпаклёвка 2️⃣ Қалин шпаклёвка 3️⃣ Грунтовкасиз бўёқ 4️⃣ Бўёқни ортиқча суюлтириш 5️⃣ Бир қатлам бўёқ\n🔖 Сақлаб қўйинг! Нархлар: t.me/yordamchialikbot · ПУЛОДЧОН, Ашт\nСиз қайси хатони қилгансиз? Изоҳга рақамини ёзинг 👇\n#таъмир #шпаклёвка #бўёқ #Ашт #Тожикистон #қурилиш"
+  }
+}
