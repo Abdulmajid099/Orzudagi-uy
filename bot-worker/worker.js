@@ -1,6 +1,8 @@
 // @yordamchialikbot — бепул автожавоб боти (Cloudflare Workers + Workers AI)
 // Бот токени бу ерда йўқ: жавоб Telegram webhook жавоби орқали қайтади.
 
+import { handleIG, igOwnerCommand, igRefresh, igIsOff, PRIVACY } from "./ig.js";
+
 // Webhook калити кодда эмас: фақат унинг SHA-256 изи (ёки Cloudflare секрети WEBHOOK_KEY)
 const WEBHOOK_HASH = "507e23754353850fdeec9ce396938109ad6c1474257fe84b679c32e83f450183";
 const BOT_USERNAME = "yordamchialikbot";
@@ -48,7 +50,13 @@ const SYSTEM = `Сен Абдулмажид аканинг ёрдамчи Telegr
 - Оддий матн ёз: ** юлдузча, # белги, LaTeX ва $ формулалар ишлатма (Telegram уларни кўрсатмайди). Рўйхат учун • ёки 1. 2. ишлат.`;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    if (path === "/privacy" || path === "/delete") return new Response(PRIVACY, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    if (path.startsWith("/ig")) {
+      if (request.method === "POST" && (await igIsOff(env))) return new Response("ok");
+      return handleIG(request, env, ctx, ask, clean);
+    }
     if (request.method !== "POST") return new Response("Bot ishlayapti ✅");
     if (!(await keyOk(env, request.headers.get("X-Telegram-Bot-Api-Secret-Token") || ""))) {
       return new Response("forbidden", { status: 403 });
@@ -83,6 +91,9 @@ export default {
       reply_to_message_id: isPrivate ? undefined : msg.message_id,
     });
   },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(igRefresh(env));
+  },
 };
 
 async function keyOk(env, k) {
@@ -105,6 +116,7 @@ async function owner(env, msg) {
   const h = await holat();
   const upd = h?.updated ? `\n\n🕒 Янгиланди: ${h.updated}` : "";
   const none = "Маълумот ҳали тайёр эмас, бироздан кейин қайта босинг.";
+  if (/^\/ig/.test(t)) return reply(await igOwnerCommand(env, t));
   if (/^\/(start|menu)/.test(t)) return reply("Ассалому алайкум, Абдулмажид ака! 👋 Бошқарув панели тайёр. Пастдаги тугмаларни босинг.\n\n" + HELP);
   if (t.includes("Бугун")) return reply((h?.bugun || none) + upd);
   if (t.includes("Эртага")) return reply((h?.ertaga || none) + upd);
@@ -129,9 +141,9 @@ async function prices() {
   return "";
 }
 
-async function ask(env, userText, name, prevBot, extra = "") {
+async function ask(env, userText, name, prevBot, extra = "", base = SYSTEM) {
   const list = await prices();
-  const sys = (list ? SYSTEM + "\n\nНАРХЛАР:\n" + list : SYSTEM) + extra;
+  const sys = (list ? base + "\n\nНАРХЛАР:\n" + list : base) + extra;
   const user = (name ? `(${name} ёзди) ` : "") + userText;
   if (env.GEMINI_KEY) {
     const contents = [];

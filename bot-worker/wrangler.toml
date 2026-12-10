@@ -3,5 +3,11 @@ main = "worker.js"
 compatibility_date = "2025-09-01"
 workers_dev = true
 
+[triggers]
+crons = ["23 2 * * *"]
+
+[[kv_namespaces]]
+binding = "IGKV"
+
 [ai]
 binding = "AI"
