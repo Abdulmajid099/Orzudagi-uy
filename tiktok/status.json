@@ -23,6 +23,9 @@
       "instagramAudioCatalog(input:InstagramAudioCatalogInput)",
       "searchInstagramAudioCatalog(input:SearchInstagramAudioCatalogInput)",
       "configuration(input:ConfigurationInput)",
+      "postTemplateCatalog(after:String,first:Int,input:PostTemplateCatalogInput)",
+      "postTemplateCatalogEntry(input:PostTemplateCatalogEntryInput)",
+      "postTemplateTaxonomy(input:PostTemplateTaxonomyInput)",
       "postTemplate(input:PostTemplateInput)",
       "postTemplates(after:String,first:Int,input:PostTemplatesInput)",
       "ideaGroups(input:IdeaGroupsInput)",
@@ -333,10 +336,10 @@
   },
   "hisob03": {
     "id": "6b19f166ffb6fd582ec6fa6a",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-10T02:30:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-10T02:32:14.204Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7717497151839866119",
     "error": null,
     "text": "30 м² деворга неча варақ гипсокартон кетади? 🤔 Ортиқча олиб, пулингизни ташламанг!\n\nУста Бобо ҳисоблаб берди:\n✨ 1 варақ = 1,2 × 2,5 м = 3 м²\n✨ 30 : 3 = 10 варақ\n✨ +10% запас (кесиш, хато) → 11 варақ\n\nПУЛОДЧОН дўконида девор гипсокартони — 55 сомони. 11 варақ = 605 сомони. Профил ва шуруп ҳам бор.\n📍 Ашт, Жигда қишлоғи · ☎️ +992 92 010 31 99\n\nДеворингиз неча м²? Изоҳга ёзинг — ҳисоблаб берамиз 👇\n🤍 Сақлаб қўйинг, таъмирда керак бўлади. Уста дўстингизга юборинг ⤵\n\n#гипсокартон #таъмир #қурилиш #ашт #пулодчон #қурилишматериаллари #уйтаъмири #ремонт"
   },
@@ -378,11 +381,20 @@
   },
   "test02": {
     "id": "6b19f27298a36609c6ce9e61",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-10T03:02:00.000Z",
+    "sentAt": "2026-12-10T03:04:07.406Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7717505386953100545",
+    "error": null,
+    "text": "Тўғрими, хатоми? 1 м² деворга 100 та ғишт кетади 🧱🤔 Жавобни изоҳга ёзинг, кейин охиригача кўринг! ПУЛОДЧОН, Ашт. #ғишт #тест #қурилиш #уста #ашт #пулодчон"
+  },
+  "maslahat03": {
+    "id": "6b1a1843c5322e54eee18d32",
+    "status": "scheduled",
+    "dueAt": "2026-12-11T10:02:00.000Z",
     "sentAt": null,
     "externalLink": null,
     "error": null,
-    "text": "Тўғрими, хатоми? 1 м² деворга 100 та ғишт кетади 🧱🤔 Жавобни изоҳга ёзинг, кейин охиригача кўринг! ПУЛОДЧОН, Ашт. #ғишт #тест #қурилиш #уста #ашт #пулодчон"
+    "text": "Плиткани клейга нуқта-нуқта қилиб ёпиштирсангиз, кейин ёрилади ва кўчади! 🧱 Тўғриси: клейни тароқли шпатель билан бутун юзага суринг. Сақлаб қўйинг! #плитка #плиткаклей #таъмир #уста #ашт #пулодчон"
   }
 }
