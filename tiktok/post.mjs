@@ -21,8 +21,7 @@ const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY}` }
 const org = (await gql('query { account { organizations { id } } }')).account.organizations[0].id;
 const chans = (await gql('query($i: ChannelsInput!) { channels(input: $i) { id name service } }', { i: { organizationId: org } })).channels;
 console.log('Kanallar:', chans.map(c => `${c.service}:${c.name}`).join(', '));
-const tt = chans.find(c => String(c.service).toLowerCase() === 'tiktok');
-if (!tt) throw new Error('Buffer’da TikTok kanali ulanmagan');
+const chanFor = net => chans.find(c => String(c.service).toLowerCase() === net);
 
 let failed = 0;
 // Bekor qilish: {"key":"x","cancel":"<buffer post id>"}
@@ -36,7 +35,10 @@ for (const q of todo.filter(q => q.cancel)) {
 }
 for (const q of todo.filter(q => !q.cancel)) {
   try {
-    console.log(`== ${q.key}`);
+    const net = (q.network || 'tiktok').toLowerCase();
+    const ch = chanFor(net);
+    if (!ch) throw new Error(`Buffer’da ${net} kanali ulanmagan`);
+    console.log(`== ${q.key} -> ${net}`);
     const up = await fetch('https://uploads.buffer.com/uploads/url', {
       method: 'POST', headers: { ...H, Prefer: 'wait=30' },
       body: JSON.stringify({ url: q.video, metadata: { name: q.video.split('/').pop(), organizationId: org } }),
@@ -55,11 +57,16 @@ for (const q of todo.filter(q => !q.cancel)) {
     const due = q.due ? new Date(q.due) : null;
     const future = due && due.getTime() > Date.now() + 120000;
     const input = {
-      channelId: tt.id, text: q.caption, schedulingType: 'automatic',
+      channelId: ch.id, text: q.caption, schedulingType: 'automatic',
       mode: future ? 'customScheduled' : 'shareNow',
       assets: [{ video: { id: assetId } }],
     };
     if (future) input.dueAt = due.toISOString();
+    const meta = { ...(q.meta || {}) };
+    if (q.title) meta.title = q.title;
+    if (q.ai) meta.isAiGenerated = true;
+    if (net === 'youtube') Object.assign(meta, { madeForKids: false, ...meta });
+    if (Object.keys(meta).length) input.metadata = { [net]: meta };
     const res = await gql(`mutation($i: CreatePostInput!) { createPost(input: $i) {
       ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`, { i: input });
     const p = res.createPost;

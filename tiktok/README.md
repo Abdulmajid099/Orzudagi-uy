@@ -3,3 +3,5 @@
 - `due` bo‘sh yoki o‘tgan bo‘lsa — darhol chiqadi. Kelajakda bo‘lsa — Buffer o‘sha vaqtda chiqaradi.
 - GitHub Action (`.github/workflows/tiktok.yml`) Buffer API orqali yuboradi, natija `done.json` ga yoziladi.
 - Kerak: repo secret `BUFFER_API_KEY` (publish.buffer.com/settings/api). Buffer bepul: bir vaqtda 10 tagacha navbat.
+- Ixtiyoriy: `"network":"youtube"` (yoki instagram), `"title":"..."`, `"ai":true`, `"meta":{...}` (Buffer metadata, masalan YouTube `{"type":"short","privacy":"public","categoryId":"26"}`).
+- Holat: `status.json` (status sent + externalLink = chiqdi).
