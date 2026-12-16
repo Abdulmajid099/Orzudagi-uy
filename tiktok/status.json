@@ -2,7 +2,7 @@
   "_schema": {
     "query": [
       "account()",
-      "assets(after:String,first:Int,input:AssetsInput)",
+      "assets(input:AssetsInput)",
       "dailyPostingLimits(input:DailyPostingLimitsInput)",
       "channel(input:ChannelInput)",
       "channels(input:ChannelsInput)",
@@ -22,6 +22,16 @@
       "trendingInstagramAudio(input:TrendingInstagramAudioInput)",
       "instagramAudioCatalog(input:InstagramAudioCatalogInput)",
       "searchInstagramAudioCatalog(input:SearchInstagramAudioCatalogInput)",
+      "engagementById(input:EngagementByIdInput)",
+      "engagementConversationById(input:EngagementConversationByIdInput)",
+      "engagementConversations(input:EngagementConversationsInput)",
+      "engagementCountsByChannelIds(input:EngagementCountsByChannelIdsInput)",
+      "engagementCountsByPostIds(input:EngagementCountsByPostIdsInput)",
+      "engagementInboxByChannelIds(after:String,first:Int,input:EngagementInboxByChannelIdsInput)",
+      "engagementInboxByPostIds(after:String,first:Int,input:EngagementInboxByPostIdsInput)",
+      "engagementOwnCountsByPostIds(input:EngagementOwnCountsByPostIdsInput)",
+      "engagementScoreForChannels(input:EngagementScoreForChannelsInput)",
+      "postsWithEngagements(after:String,first:Int,input:PostsWithEngagementsInput)",
       "configuration(input:ConfigurationInput)",
       "postTemplateCatalog(after:String,first:Int,input:PostTemplateCatalogInput)",
       "postTemplateCatalogEntry(input:PostTemplateCatalogEntryInput)",
@@ -552,19 +562,19 @@
   },
   "maslahat06": {
     "id": "6b1e54b774fb1334093e03b3",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-14T10:02:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-14T10:07:55.330Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7719098729764097288",
     "error": null,
     "text": "Гипсокартон профилларини узоқ-узоқ қўйсангиз, девор тебранади ва ёрилади! Тўғриси: ҳар 60 см да профил, варақ чети профилга тушсин. Сақлаб қўйинг! #гипсокартон #профил #таъмир #уста #ашт #пулодчон"
   },
   "gs07": {
     "id": "6b1e98fe4e5641fbccc309e5",
-    "status": "scheduled",
+    "status": "sent",
     "dueAt": "2026-12-14T13:00:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
+    "sentAt": "2026-12-14T13:04:29.292Z",
+    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7719144640565234965",
     "error": null,
     "text": "Занглаган арматурани ишлатса бўладими? 🤔🔩\n«Ғишт ва Цемент» мультиги, 7-қисм.\n\n✓ Енгил, юпқа занг — ишлатса бўлади\n✗ Қатлам-қатлам кўчадиган занг — ишлатманг\n👉 Арматурани ерда қолдирманг: тагига тахта қўйиб, устини ёпиб сақланг\n\nЕр остида ким қимирлаяпти? 😳\nДавоми керакми? Изоҳга 2 ёзинг 👇\n\nҚурилиш материаллари — ПУЛОДЧОН, Ашт.\n#арматура #бетон #пойдевор #қурилиш #мультик #ашт #pulodchon"
   },
@@ -576,5 +586,14 @@
     "externalLink": "https://tiktok.com/@pulodchon_asht/video/7719021055376985351",
     "error": null,
     "text": "Бетон шипга сувоқ ёпишмаяптими? 🤔 Бетонконтакт керак! Лекин қанча?\n\nУста Бобо ҳисоблаб берди:\n✨ 1 м² ≈ 0,3 кг бетонконтакт\n✨ 2 хона шипи (4×5 м) = 40 м² → 40 × 0,3 = 12 кг\n✨ 1 челак = 12 кг → 1 челак 2 хонага етади\n\nПУЛОДЧОН дўконида бетонконтакт (12 кг) — 120 сомони.\n📍 Ашт, Жигда қишлоғи · ☎️ +992 92 010 31 99\n\nШипингиз неча м²? Изоҳга ёзинг — ҳисоблаб берамиз 👇\n🤍 Сақлаб қўйинг, таъмирда керак бўлади. Уста дўстингизга юборинг ⤵\n\n#бетонконтакт #шип #сувоқ #таъмир #қурилиш #ашт #пулодчон #қурилишматериаллари"
+  },
+  "test07": {
+    "id": "6b22c492a1a061ab95c45e7e",
+    "status": "scheduled",
+    "dueAt": "2026-12-17T03:02:00.000Z",
+    "sentAt": null,
+    "externalLink": null,
+    "error": null,
+    "text": "Тўғрими, хатоми? Бетон қуйганда арматура қолип тагига тегиб турса ҳам бўлади 🏗️🤔 Жавоб: ХАТО — атрофида камида 3–5 см бетон қолсин, акс ҳолда занглайди. Тўғри топдингизми? Изоҳга ёзинг 👇 #арматура #бетон #қурилиш #пулодчон"
   }
 }
