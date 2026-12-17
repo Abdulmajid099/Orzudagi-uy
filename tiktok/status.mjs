@@ -1,25 +1,29 @@
-// done.json dagi postlarning holatini Buffer'dan o'qiydi -> tiktok/status.json
+// Lean status: only asks Buffer about posts that are due and not yet final; keeps old results.
+// Buffer free = 1000 API requests / 30 days per channel, so every call counts.
 import fs from 'node:fs';
 const KEY = process.env.BUFFER_API_KEY; if (!KEY) process.exit(0);
 const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY}` };
-async function gql(query, variables = {}) {
-  const r = await fetch('https://api.buffer.com', { method: 'POST', headers: H, body: JSON.stringify({ query, variables }) });
-  return r.json();
-}
+const gql = async (query, variables = {}) => (await fetch('https://api.buffer.com', { method: 'POST', headers: H, body: JSON.stringify({ query, variables }) })).json();
+const file = 'tiktok/status.json';
+const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 const out = {};
-const intro = await gql(`{ q: __type(name:"Query"){ fields { name args { name type { name kind ofType { name } } } } } p: __type(name:"Post"){ fields { name } } }`);
-out._schema = { query: intro.data?.q?.fields?.map(f => f.name + '(' + f.args.map(a => a.name + ':' + (a.type.name || a.type.ofType?.name)).join(',') + ')'), post: intro.data?.p?.fields?.map(f => f.name) };
-const ti = async n => (await gql(`{ t: __type(name:"${n}"){ inputFields { name type { name kind ofType { name kind ofType { name } } } } enumValues { name } } }`)).data?.t;
-for (const n of ['PostInputMetaData','YoutubePostMetadataInput','TiktokPostMetadataInput','YoutubeMetadataInput','TikTokPostMetadataInput']) out._schema[n] = await ti(n);
-const org = (await gql('{ account { organizations { id } } }')).data.account.organizations[0].id;
-out._channels = (await gql('query($i: ChannelsInput!){ channels(input:$i){ id name service } }', { i: { organizationId: org } })).data?.channels;
-const pf = new Set(out._schema.post || []);
-const want = ['id','status','dueAt','sentAt','externalLink','error','text'].filter(f => pf.has(f));
+for (const [k, v] of Object.entries(old)) if (!k.startsWith('_') && v && !Array.isArray(v) && v.status) out[k] = v;
 const done = JSON.parse(fs.readFileSync('tiktok/done.json', 'utf8'));
+const now = Date.now();
+let calls = 0;
 for (const [k, v] of Object.entries(done)) {
   if (!v.post) continue;
-  const r = await gql(`query($i: PostInput!) { post(input: $i) { ${want.map(f => f === 'error' ? 'error { message }' : f).join(' ')} } }`, { i: { id: v.post } });
-  out[k] = r.data?.post || r.errors;
+  const prev = out[k];
+  if (prev && ['sent', 'error', 'deleted'].includes(prev.status)) continue;   // final
+  const due = new Date(prev?.dueAt || v.dueAt).getTime();
+  if (prev && due > now) continue;                                            // not due yet, already known
+  if (now - due > 3 * 864e5) continue;                                        // too old, skip
+  if (calls >= 8) break;
+  calls++;
+  const r = await gql('query($i: PostInput!) { post(input: $i) { id status dueAt sentAt externalLink error { message } } }', { i: { id: v.post } });
+  if (r.errors?.some(e => e.extensions?.code === 'RATE_LIMIT_EXCEEDED')) { out._rateLimited = new Date().toISOString(); break; }
+  if (r.data?.post) out[k] = r.data.post;
 }
-fs.writeFileSync('tiktok/status.json', JSON.stringify(out, null, 2) + '\n');
-console.log(JSON.stringify(out, null, 1).slice(0, 4000));
+out._calls = calls;
+fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
+console.log('status calls:', calls);

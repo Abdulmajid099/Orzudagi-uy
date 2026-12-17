@@ -18,8 +18,15 @@ const KEY = process.env.BUFFER_API_KEY;
 if (!KEY) { console.error('BUFFER_API_KEY secret yo‘q'); process.exit(1); }
 const H = { 'Content-Type': 'application/json', Authorization: `Bearer ${KEY}` };
 
-const org = (await gql('query { account { organizations { id } } }')).account.organizations[0].id;
-const chans = (await gql('query($i: ChannelsInput!) { channels(input: $i) { id name service } }', { i: { organizationId: org } })).channels;
+// Lean: org/channels are cached in tiktok/buffer.json (Buffer free = 1000 API requests / 30 days per channel)
+const cacheFile = 'tiktok/buffer.json';
+let cache = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, 'utf8')) : {};
+if (!cache.org || !cache.channels || process.env.REFRESH_CHANNELS) {
+  cache.org = (await gql('query { account { organizations { id } } }')).account.organizations[0].id;
+  cache.channels = (await gql('query($i: ChannelsInput!) { channels(input: $i) { id name service } }', { i: { organizationId: cache.org } })).channels;
+  fs.writeFileSync(cacheFile, JSON.stringify(cache, null, 2) + '\n');
+}
+const org = cache.org, chans = cache.channels;
 console.log('Kanallar:', chans.map(c => `${c.service}:${c.name}`).join(', '));
 const chanFor = net => chans.find(c => String(c.service).toLowerCase() === net);
 
@@ -48,8 +55,8 @@ for (const q of todo.filter(q => !q.cancel)) {
     if (!up.ok) throw new Error('upload failed');
     const assetId = uj.id || uj.asset?.id || uj.data?.id;
     let status = uj.status || uj.asset?.status;
-    for (let i = 0; i < 40 && status && String(status).toLowerCase() !== 'ready'; i++) {
-      await sleep(10000);
+    for (let i = 0; i < 12 && status && String(status).toLowerCase() !== 'ready'; i++) {
+      await sleep(25000);
       const a = await gql(`query($i: AssetsInput!) { assets(input: $i) { edges { node { id ... on VideoAsset { status } } } } }`, { i: { ids: [assetId], organizationId: org } });
       status = a.assets.edges[0]?.node?.status;
       console.log('asset status', status);

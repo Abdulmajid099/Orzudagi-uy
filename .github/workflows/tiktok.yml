@@ -26,5 +26,5 @@ jobs:
         if: always()
         run: |
           git config user.name "tiktok-bot"; git config user.email "tiktok-bot@users.noreply.github.com"
-          git add tiktok/done.json tiktok/status.json 2>/dev/null || true
+          git add tiktok/done.json tiktok/status.json tiktok/buffer.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "tiktok: done.json [skip ci]" && git push)
