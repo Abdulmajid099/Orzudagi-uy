@@ -551,78 +551,121 @@
     "error": null,
     "text": "Газоблокдан девор урмоқчимисиз? 🧱 Неча қоп клей кетишини биласизми? Уста Бобо ҳисоблаб берди: ✨ 1 м³ газоблок ≈ 1 қоп клей (25 кг) ✨ Девор 6 × 3 × 0,3 м = 5,4 м³ ✨ 5,4 қоп → 6 қоп олинг ПУЛОДЧОН дўконида Стармикс газоблок клейи (25 кг) — 30 сомони. 6 қоп = 180 сомони. 📍 Ашт, Жигда қишлоғи · ☎️ +992 92 010 31 99 Деворингиз неча метр? Изоҳга ёзинг — ҳисоблаб берамиз 👇 🤍 Сақлаб қўйинг, қурилишда керак бўлади. Уста дўстингизга юборинг ⤵ #газоблок #клей #девор #қурилиш #уй #ашт #пулодчон #қурилишматериаллари"
   },
-  "test06": {
-    "id": "6b1e54b574fb1334093e038d",
-    "status": "sent",
-    "dueAt": "2026-12-14T03:02:00.000Z",
-    "sentAt": "2026-12-14T03:04:01.348Z",
-    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7718989695866113332",
-    "error": null,
-    "text": "Тўғрими, хатоми? Бўёққа сувни кўпроқ қўшсангиз, бўёқ тежалади 🎨🤔 Жавобни изоҳга ёзинг, кейин охиригача кўринг! ПУЛОДЧОН, Ашт. #бўёқ #краска #тест #таъмир #ашт #пулодчон"
-  },
-  "maslahat06": {
-    "id": "6b1e54b774fb1334093e03b3",
-    "status": "sent",
-    "dueAt": "2026-12-14T10:02:00.000Z",
-    "sentAt": "2026-12-14T10:07:55.330Z",
-    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7719098729764097288",
-    "error": null,
-    "text": "Гипсокартон профилларини узоқ-узоқ қўйсангиз, девор тебранади ва ёрилади! Тўғриси: ҳар 60 см да профил, варақ чети профилга тушсин. Сақлаб қўйинг! #гипсокартон #профил #таъмир #уста #ашт #пулодчон"
-  },
-  "gs07": {
-    "id": "6b1e98fe4e5641fbccc309e5",
-    "status": "sent",
-    "dueAt": "2026-12-14T13:00:00.000Z",
-    "sentAt": "2026-12-14T13:04:29.292Z",
-    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7719144640565234965",
-    "error": null,
-    "text": "Занглаган арматурани ишлатса бўладими? 🤔🔩\n«Ғишт ва Цемент» мультиги, 7-қисм.\n\n✓ Енгил, юпқа занг — ишлатса бўлади\n✗ Қатлам-қатлам кўчадиган занг — ишлатманг\n👉 Арматурани ерда қолдирманг: тагига тахта қўйиб, устини ёпиб сақланг\n\nЕр остида ким қимирлаяпти? 😳\nДавоми керакми? Изоҳга 2 ёзинг 👇\n\nҚурилиш материаллари — ПУЛОДЧОН, Ашт.\n#арматура #бетон #пойдевор #қурилиш #мультик #ашт #pulodchon"
-  },
-  "hisob08": {
-    "id": "6b1f78ce4e5641fbcc04a7e3",
-    "status": "sent",
-    "dueAt": "2026-12-14T05:04:14.503Z",
-    "sentAt": "2026-12-14T05:04:56.924Z",
-    "externalLink": "https://tiktok.com/@pulodchon_asht/video/7719021055376985351",
-    "error": null,
-    "text": "Бетон шипга сувоқ ёпишмаяптими? 🤔 Бетонконтакт керак! Лекин қанча?\n\nУста Бобо ҳисоблаб берди:\n✨ 1 м² ≈ 0,3 кг бетонконтакт\n✨ 2 хона шипи (4×5 м) = 40 м² → 40 × 0,3 = 12 кг\n✨ 1 челак = 12 кг → 1 челак 2 хонага етади\n\nПУЛОДЧОН дўконида бетонконтакт (12 кг) — 120 сомони.\n📍 Ашт, Жигда қишлоғи · ☎️ +992 92 010 31 99\n\nШипингиз неча м²? Изоҳга ёзинг — ҳисоблаб берамиз 👇\n🤍 Сақлаб қўйинг, таъмирда керак бўлади. Уста дўстингизга юборинг ⤵\n\n#бетонконтакт #шип #сувоқ #таъмир #қурилиш #ашт #пулодчон #қурилишматериаллари"
-  },
-  "test07": [
+  "test06": [
     {
-      "message": "Post not found",
-      "path": [
-        "post"
-      ],
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
       "extensions": {
-        "code": "NOT_FOUND"
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
       }
     }
   ],
-  "gs08": {
-    "id": "6b22c5b2f082642e832e8b98",
-    "status": "scheduled",
-    "dueAt": "2026-12-18T13:00:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
-    "error": null,
-    "text": "Пойдевор қанча чуқур бўлиши керак? 🤔🏠\n«Ғишт ва Цемент» мультиги, 8-қисм.\n\n✗ Пойдеворни юмшоқ, тўкма тупроққа қўйманг — уй чўкади\n✓ Тўкма тупроқни олиб ташланг, қаттиқ ергача қазинг\n👉 Қишда музлайдиган қатламдан пастга туширинг\n\nЦемент қани? Нега қопи йиртилиб ётибди? 😳\nДавоми керакми? Изоҳга 2 ёзинг 👇\n\nҚурилиш материаллари — ПУЛОДЧОН, Ашт.\n#пойдевор #фундамент #қурилиш #уй #мультик #ашт #pulodchon"
-  },
-  "serial-ep14": {
-    "id": "6b22eaee5ee1b74468d4b17e",
-    "status": "scheduled",
-    "dueAt": "2026-12-17T15:02:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
-    "error": null,
-    "text": "Қўшнингизнинг томи учса, нима қилардингиз? 🤝 «ОРЗУДАГИ УЙ» 14-қисм\nМТСда Зайнаб холанинг томи шамолда учиб кетди... Бутун маҳалла ҳашарга чиқди ❤\nДавоми керакми? Изоҳга 2 ёзинг 👇\n#ОрзудагиУй #Ашт #МТС #қурилиш #том #ҳашар #Хужанд #Тожикистон #мультсериал"
-  },
-  "mu01": {
-    "id": "6b235283f2e4ce8c6e57a3f2",
-    "status": "scheduled",
-    "dueAt": "2026-12-17T16:02:00.000Z",
-    "sentAt": null,
-    "externalLink": null,
-    "error": null,
-    "text": "Мусофирнинг уйи — 1-ой. 3 000 сомони = 55 қоп цемент = пойдеворнинг ярмидан кўпи. Сиз ойига қанча юборасиз? Изоҳга ёзинг — ҳисоблаб берамиз 👇 #мусофир #россия #уйқуриш #қурилиш #пулодчон"
-  }
+  "maslahat06": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "gs07": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "hisob08": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "test07": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "gs08": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "serial-ep14": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "mu01": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ],
+  "hisob09": [
+    {
+      "message": "Too many requests from this client. Please try again later. You can raise your Buffer API limit: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-upgrade-1&upgradePathName=apiRateLimit-upgrade You've hit your plan limit, but your project doesn't have to stop here. Top up with API credits and keep building: https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy",
+      "extensions": {
+        "code": "RATE_LIMIT_EXCEEDED",
+        "window": "30d",
+        "credits": {
+          "balance": 0,
+          "purchaseLink": "https://publish.buffer.com/settings/api?cta=publicApi-rateLimit-hint-buyCredits-1&apiCredits=buy"
+        }
+      }
+    }
+  ]
 }
