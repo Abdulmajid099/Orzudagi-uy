@@ -31,6 +31,7 @@ console.log('Kanallar:', chans.map(c => `${c.service}:${c.name}`).join(', '));
 const chanFor = net => chans.find(c => String(c.service).toLowerCase() === net);
 
 let failed = 0;
+let nextSlot = 0;
 // Bekor qilish: {"key":"x","cancel":"<buffer post id>"}
 for (const q of todo.filter(q => q.cancel)) {
   try {
@@ -61,7 +62,15 @@ for (const q of todo.filter(q => !q.cancel)) {
       status = a.assets.edges[0]?.node?.status;
       console.log('asset status', status);
     }
-    const due = q.due ? new Date(q.due) : null;
+    let due = q.due ? new Date(q.due) : null;
+    // Backlog (late items): spread them 2 h apart in daytime Dushanbe (09:00-22:00, UTC+5) instead of a burst
+    if (!due || due.getTime() <= Date.now() + 120000) {
+      let t = Math.max(Date.now() + 10 * 60000, nextSlot);
+      const h = new Date(t + 5 * 3600000).getUTCHours();
+      if (h >= 22 || h < 9) { const d = new Date(t + 5 * 3600000); if (h >= 22) d.setUTCDate(d.getUTCDate() + 1); d.setUTCHours(9, 0, 0, 0); t = d.getTime() - 5 * 3600000; }
+      if (nextSlot === 0 && t <= Date.now() + 15 * 60000) due = null; else due = new Date(t);
+      nextSlot = t + 2 * 3600000;
+    }
     const future = due && due.getTime() > Date.now() + 120000;
     const input = {
       channelId: ch.id, text: q.caption, schedulingType: 'automatic',
