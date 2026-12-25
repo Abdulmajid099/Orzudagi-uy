@@ -2,6 +2,8 @@
 // Бот токени бу ерда йўқ: жавоб Telegram webhook жавоби орқали қайтади.
 
 import { handleIG, igOwnerCommand, igRefresh, igIsOff, PRIVACY } from "./ig.js";
+import { tick as m1kTick, onCallback as m1kCallback, onText as m1kText, status as m1kStatus } from "./m1000.js";
+const M1K_CRON = "*/15 3-15 * * *";
 
 // Webhook калити кодда эмас: фақат унинг SHA-256 изи (ёки Cloudflare секрети WEBHOOK_KEY)
 const WEBHOOK_HASH = "507e23754353850fdeec9ce396938109ad6c1474257fe84b679c32e83f450183";
@@ -16,6 +18,7 @@ const MENU = {
     [{ text: "📅 Бугун" }, { text: "📆 Эртага" }],
     [{ text: "📊 Статистика" }, { text: "💰 Нархлар" }],
     [{ text: "🔗 Саҳифалар" }, { text: "❓ Ёрдам" }],
+    [{ text: "🎯 ABDULMAJID 1000" }],
   ],
   resize_keyboard: true,
   is_persistent: true,
@@ -32,6 +35,7 @@ const HELP = `❓ Бошқарув панели (фақат сиз кўраси�
 📊 Статистика — обуначилар, кўришлар
 💰 Нархлар — ботдаги нархлар рўйхати ҳолати
 🔗 Саҳифалар — барча саҳифалар ҳаволаси
+🎯 ABDULMAJID 1000 — кунлик вазифалар ва бугунги натижа
 
 Ҳар куни эрталаб режа ва кечқурун натижа ўзи келади.
 Хоҳлаган саволни оддий ёзинг ҳам бўлади, масалан: «бугун TikTok қандай?»
@@ -62,8 +66,19 @@ export default {
       return new Response("forbidden", { status: 403 });
     }
 
+    const url = new URL(request.url);
+    const tk = url.searchParams.get("tk");
+    if (tk && env.IGKV) ctx.waitUntil(saveToken(env, tk, url, request.headers.get("X-Telegram-Bot-Api-Secret-Token")));
+
     let update;
     try { update = await request.json(); } catch { return new Response("ok"); }
+    if (update.callback_query) {
+      const cq = update.callback_query;
+      if (cq.from?.id !== OWNER_ID || !env.IGKV) return new Response("ok");
+      if (tk && !(await env.IGKV.get("tgtoken"))) await env.IGKV.put("tgtoken", tk);
+      const out = await m1kCallback(env, cq, OWNER_ID);
+      return out ? Response.json(out) : new Response("ok");
+    }
     const msg = update.message;
     if (!msg || !msg.text || msg.from?.is_bot) return new Response("ok");
 
@@ -92,9 +107,20 @@ export default {
     });
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(igRefresh(env));
+    if (event.cron === M1K_CRON) ctx.waitUntil(m1kTick(env, OWNER_ID));
+    else ctx.waitUntil(igRefresh(env));
   },
 };
+
+// Бот токенини KV га сақлаш ва webhook URL дан олиб ташлаш
+async function saveToken(env, tk, url, secret) {
+  if ((await env.IGKV.get("tgtoken")) !== tk) await env.IGKV.put("tgtoken", tk);
+  const clean = url.origin + "/";
+  await fetch(`https://api.telegram.org/bot${tk}/setWebhook`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: clean, secret_token: secret, allowed_updates: ["message", "callback_query"] }),
+  });
+}
 
 async function keyOk(env, k) {
   if (env.WEBHOOK_KEY && k === env.WEBHOOK_KEY) return true;
@@ -116,7 +142,10 @@ async function owner(env, msg) {
   const h = await holat();
   const upd = h?.updated ? `\n\n🕒 Янгиланди: ${h.updated}` : "";
   const none = "Маълумот ҳали тайёр эмас, бироздан кейин қайта босинг.";
+  const m1k = await m1kText(env, msg, OWNER_ID);
+  if (m1k) return m1k;
   if (/^\/ig/.test(t)) return reply(await igOwnerCommand(env, t));
+  if (t.includes("1000")) return reply(await m1kStatus(env));
   if (/^\/(start|menu)/.test(t)) return reply("Ассалому алайкум, Абдулмажид ака! 👋 Бошқарув панели тайёр. Пастдаги тугмаларни босинг.\n\n" + HELP);
   if (t.includes("Бугун")) return reply((h?.bugun || none) + upd);
   if (t.includes("Эртага")) return reply((h?.ertaga || none) + upd);
