@@ -3,7 +3,7 @@
 
 import { handleIG, igOwnerCommand, igRefresh, igIsOff, PRIVACY } from "./ig.js";
 import { tick as m1kTick, onCallback as m1kCallback, onText as m1kText, status as m1kStatus } from "./m1000.js";
-const M1K_CRON = "*/15 3-15 * * *";
+const M1K_CRON = "*/5 0-15 * * *";
 
 // Webhook калити кодда эмас: фақат унинг SHA-256 изи (ёки Cloudflare секрети WEBHOOK_KEY)
 const WEBHOOK_HASH = "507e23754353850fdeec9ce396938109ad6c1474257fe84b679c32e83f450183";
